@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/asstes/styles/style.css" />
+    <title>Register</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        height: 100vh;
+        /* برای اینکه flex وسط‌چین کار کنه، body باید display: flex باشه */
+      }
+
+      .formSection {
+        display: flex;
+        /* flex-direction: column; */
+        justify-content: center;
+        align-items: center; 
+        gap: 4.5rem; /* معادل gap2 */
+        width: 100%;
+        height: 100%;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        width: 300px; /* اختیاری: برای محدود کردن عرض فرم */
+        margin-right: 10rem;
+      }
+      input {
+        width: 100%;
+        background-color: transparent;
+        padding: 0.75rem;
+        border: 2px solid #00bfff;
+        border-radius: 1rem;
+        color: #f5f5f5;
+        font-size: medium;
+      }
+      form > input::placeholder {
+        color: white;
+        font-size: medium;
+      }
+      .submitButton,
+      .SignInButton {
+        width: 100%;
+        height: 2.5rem;
+        border: none;
+        border-radius: 5rem;
+        background-color: #6200ee;
+        margin-top: 1rem;
+        cursor: pointer;
+        color: white;
+      }
+      .SignInButton {
+        background-color: #3700b3;
+      }
+      .SignInButton > a{
+        text-decoration: none;
+        color: white;
+      }
+      .imageSection{
+        width: 100%;
+      }
+      .Image{
+        width: 45%;
+        height: 80vh;
+        filter: drop-shadow(2px 4px 6px aqua);
+      }
+      .Image:hover{
+        transition: all ease 1s;
+        filter: drop-shadow(2px 4px 6px blue);
+        transform: translateY(-20px);
+      }
+      .submitButton:hover , .SignInButton:hover{
+        transition: all ease 1s;
+        filter: drop-shadow(2px 4px 6px blue);
+        transform: translateY(-10px);
+      }
+      form > img{
+        animation: float 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 10px rgba(0, 191, 255, 0.5));
+      }
+    </style>
+  </head>
+  <body>
+    <section class="formSection">
+      <section class="imageSection">
+        <img src="/asstes/src/Hero Image.png" alt="" class="Image">
+      </section>
+      <form>
+        <img src="/asstes/src/logo.png" alt="">
+        <input type="text" placeholder="Full name" />
+        <input type="email" placeholder="E-mail" />
+        <input type="tel" placeholder="phone" />
+        <input type="password" placeholder="password" />
+        <input type="password" placeholder="Confirm password" />
+        <div class="">
+          <button class="submitButton">Register</button>
+          <button class="SignInButton">
+            <a href="/asstes/pages/login.html" target="_blank"
+              >have account? sign in</a
+            >
+          </button>
+        </div>
+      </form>
+    </section>
+  </body>
+</html>

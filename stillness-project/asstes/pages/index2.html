@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+    />
+    <title>StillNess Community</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Michroma&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        background-color: #0d0d0d;
+        color: #e0e0e0;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Layout Utilities */
+      .w_100 {
+        width: 100%;
+      }
+
+      .w_60 {
+        width: 60%;
+      }
+
+      .h-auto {
+        height: auto;
+      }
+
+      .d_flex {
+        display: flex;
+      }
+
+      /* Spacing Utilities */
+      .gap1 {
+        gap: 1rem;
+      }
+
+      .gap1-5 {
+        gap: 1.5rem;
+      }
+
+      .gap2 {
+        gap: 2rem;
+      }
+
+      .m-r {
+        margin-right: 2rem;
+      }
+
+      .m-t {
+        margin-top: 2rem;
+      }
+
+      .m-t2 {
+        margin-top: 4rem;
+      }
+
+      .m-l {
+        margin-left: 2rem;
+      }
+
+      .m-b {
+        margin-bottom: 2rem;
+      }
+
+      /* Typography Utilities */
+      .l-height3 {
+        line-height: 3rem;
+      }
+
+      .list-type {
+        list-style: none;
+      }
+
+      /* Positioning Utilities */
+      .pos-rel {
+        position: relative;
+      }
+
+      .pos-ab {
+        position: absolute;
+      }
+
+      /* Flexbox Utilities */
+      .justify-content_C {
+        justify-content: center;
+      }
+
+      .align-items-C {
+        align-items: center;
+      }
+
+      .justify-content_S_A {
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      .flex-dir {
+        flex-direction: column;
+      }
+
+      /* Header Styles */
+      .header {
+        height: auto;
+        margin-top: 1rem;
+        position: relative;
+      }
+
+      nav {
+        padding: 0 2rem;
+        background: rgba(13, 13, 13, 0.9);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        margin: 0 1.5rem;
+        border: 1px solid rgba(48, 64, 211, 0.3);
+      }
+
+      .nav-link {
+        color: #e0e0e0;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 1rem;
+        position: relative;
+        padding: 0.8rem 1rem;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: #00bfff;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      .nav-link:hover {
+        color: #00bfff;
+      }
+
+      .nav-link:hover::after {
+        width: 70%;
+      }
+
+      .logo-container {
+        width: 60px;
+        height: 60px;
+        transition: transform 0.3s ease;
+      }
+
+      .logo-container:hover {
+        transform: scale(1.1);
+      }
+
+      .logo-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 8px rgba(48, 64, 211, 0.5));
+      }
+
+      /* Button Styles */
+      .B-G_BTN {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #4caf50, #2e7d32);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.4s ease, transform 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        height: 40px;
+        width: 162px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .B-G_BTN::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #00bfff, #3040d3);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+
+      .B-G_BTN:hover::before {
+        opacity: 1;
+      }
+
+      .listDIV > ul > li {
+        border: 1px solid #3040d3 hidden;
+      }
+      .listDIV > ul > li:hover {
+        transition: all ease 0.6s;
+        border-bottom: 1px solid #3040d3;
+      }
+      .B-G_BTN:hover {
+        background: linear-gradient(135deg, #00bfff);
+        transform: scale(1.05);
+      }
+
+      .BTN-a {
+        color: white;
+        text-decoration: none;
+        display: block;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .LearnMore {
+        height: 40px;
+        width: 162px;
+        border: 1px solid #3040d3;
+        background: transparent;
+        color: #3040d3;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-left: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .LearnMore::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #3040d3;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+
+      .LearnMore:hover::before {
+        opacity: 0.1;
+      }
+
+      .LearnMore:hover {
+        background: rgba(48, 64, 211, 0.1);
+        transform: scale(1.05);
+      }
+
+      .learn-more-link {
+        color: #3040d3;
+        text-decoration: none;
+        display: block;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Section Styles */
+      .VectorLine {
+        position: relative;
+        height: 10px;
+        margin-top: 1.5rem;
+      }
+
+      .VectorLine::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #00bfff, transparent);
+        transform: translateY(-50%);
+      }
+
+      .Main-section {
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .Main-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 90% 10%,
+          rgba(48, 64, 211, 0.05) 0%,
+          transparent 30%
+        );
+        z-index: -1;
+      }
+
+      .loremDIV h1 {
+        font-family: Michroma;
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to right, #00bfff, #4facfe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 10px rgba(0, 191, 255, 0.2);
+      }
+
+      .main-description {
+        margin: 1.5rem 0;
+        font-size: 1.2rem;
+        max-width: 600px;
+        color: #ccc;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      /* Card Styles */
+      .card-container {
+        position: relative;
+        height: 500px;
+        margin-top: 4rem;
+      }
+
+      .card-wrapper {
+        position: absolute;
+        width: 22%;
+        min-width: 280px;
+        transition: transform 0.5s ease;
+      }
+
+      .cardDIV {
+        border: 1px solid #3040d3;
+        background: rgba(26, 26, 46, 0.8);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.8s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cardDIV:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 15px 40px rgba(48, 64, 211, 0.3);
+      }
+
+      .Logo-textDIV {
+        padding: 1.5rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(48, 64, 211, 0.2);
+      }
+
+      .Logo-textDIV img {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 1rem;
+        filter: drop-shadow(0 0 10px rgba(48, 64, 211, 0.5));
+      }
+
+      .Logo-textDIV h3 {
+        color: #00bfff;
+        font-size: 1.3rem;
+        margin: 0.5rem 0;
+        text-align: center;
+      }
+
+      .textDIV {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+      }
+
+      .textDIV p {
+        font-size: 0.95rem;
+        text-align: center;
+        color: #ccc;
+        margin: 0;
+      }
+
+      .borderDIV {
+        position: absolute;
+        border: 1px solid #3040d3;
+      }
+
+      .line1 {
+        top: 10px;
+        right: 10px;
+        border-left: none;
+        border-bottom: none;
+        height: 60px;
+        width: 60px;
+      }
+
+      .line2 {
+        bottom: 10px;
+        left: 10px;
+        border-right: none;
+        border-top: none;
+        height: 60px;
+        width: 60px;
+      }
+
+      /* Body Section Styles */
+      .body-section,
+      .body-section2 {
+        text-align: center;
+        padding: 4rem 0;
+        position: relative;
+      }
+
+      .body-section h2,
+      .body-section2 h2 {
+        color: #3040d3;
+        font-family: Michroma;
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .body-section h2::after,
+      .body-section2 h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: #00bfff;
+        border-radius: 2px;
+      }
+
+      .body-section p,
+      .body-section2 p {
+        margin: 1.5rem auto 0;
+        color: #ccc;
+        max-width: 700px;
+        font-size: 1.1rem;
+      }
+
+      .body-section2 {
+        margin-top: 4rem;
+      }
+
+      /* Collapsible Styles */
+      .collapsible {
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      .collapsible-header {
+        background-color: rgba(48, 64, 211, 0.1);
+        color: #e0e0e0;
+        border-radius: 8px;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        transition: background-color 0.3s;
+        padding: 1rem 1.5rem;
+        font-weight: 500;
+      }
+
+      .collapsible-header:hover {
+        background-color: rgba(48, 64, 211, 0.2);
+      }
+
+      .collapsible-body {
+        background-color: rgba(26, 26, 46, 0.6);
+        color: #e0e0e0;
+        border-radius: 0 0 8px 8px;
+        padding: 1.5rem;
+      }
+
+      /* Footer Styles */
+      .footer {
+        background-color: #111;
+        padding: 1.5rem;
+        border-top: 2px solid #00bfff;
+        margin-top: 3rem;
+        text-align: center;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .Main-section {
+          flex-direction: column;
+          gap: 2rem;
+          text-align: center;
+        }
+
+        .imagePlace {
+          margin-left: 0;
+          margin-top: 2rem;
+        }
+
+        .loremDIV {
+          width: 100%;
+          margin-left: 0;
+        }
+
+        .button-group {
+          justify-content: center;
+        }
+
+        .card-container {
+          height: auto;
+          margin-top: 2rem;
+        }
+
+        .card-wrapper {
+          position: relative;
+          width: 80%;
+          margin: 2rem auto;
+          top: auto !important;
+          left: auto !important;
+          right: auto !important;
+          bottom: auto !important;
+        }
+
+        .w_60 {
+          width: 90%;
+        }
+
+        .loremDIV h1 {
+          font-size: 2.8rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          gap: 1rem;
+          padding: 1rem;
+          text-align: center;
+        }
+
+        .list {
+          margin-bottom: 1rem;
+        }
+
+        .loremDIV h1 {
+          font-size: 2.2rem;
+        }
+
+        .button-group {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .LearnMore {
+          margin-left: 0;
+          margin-top: 1rem;
+        }
+      }
+
+      /* Accessibility */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* Focus styles for accessibility */
+      button:focus,
+      a:focus {
+        outline: 2px solid #00bfff;
+        outline-offset: 2px;
+      }
+
+      /* Improved image styling */
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      #tilt-image {
+        transition: transform 0.2s ease;
+        will-change: transform;
+      }
+
+      .imagePlace {
+        perspective: 1000px;
+      }
+      /* Enhanced Footer Styles */
+      .footer {
+        background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 100%);
+        padding: 4rem 2rem 2rem;
+        border-top: 2px solid #00bfff;
+        margin-top: 4rem;
+        color: #e0e0e0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #00bfff, transparent);
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 0 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        color: #ccc;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto 3rem;
+        padding: 0 1rem;
+      }
+
+      .footer-section {
+        text-align: center;
+        padding: 1rem;
+      }
+
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-logo img {
+        width: 40px;
+        height: 40px;
+        filter: drop-shadow(0 0 10px rgba(0, 191, 255, 0.5));
+      }
+
+      .footer-logo p {
+        color: #00bfff;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin: 0;
+      }
+
+      .footer-description {
+        color: #ccc;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-subscribe {
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-subscribe p {
+        margin-bottom: 1rem;
+        color: #e0e0e0;
+        font-weight: 500;
+      }
+
+      .subscribe-form {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .subscribe-input {
+        flex: 1;
+        padding: 0.75rem 1rem;
+        border: 2px solid #333;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #e0e0e0;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        min-width: 200px;
+      }
+
+      .subscribe-input:focus {
+        outline: none;
+        border-color: #00bfff;
+        box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .subscribe-input::placeholder {
+        color: #999;
+      }
+
+      .subscribe-btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #3040d3, #00bfff);
+        color: white;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .subscribe-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(48, 64, 211, 0.4);
+      }
+
+      .footer-social {
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-social p {
+        margin-bottom: 1rem;
+        color: #e0e0e0;
+        font-weight: 500;
+      }
+
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .social-icon:hover {
+        background: linear-gradient(135deg, #3040d3, #00bfff);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(48, 64, 211, 0.4);
+      }
+
+      .social-icon img {
+        width: 20px;
+        height: 20px;
+        filter: invert(1);
+      }
+
+      .footer-contact {
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-contact p {
+        margin: 0.5rem 0;
+        color: #e0e0e0;
+        font-weight: 500;
+      }
+
+      .footer-contact p:first-child {
+        font-weight: 500;
+        margin-bottom: 1rem;
+      }
+
+      .footer-contact p:last-child {
+        color: #00bfff;
+        font-size: 1.1rem;
+        margin-top: 0.5rem;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        color: #999;
+        font-size: 0.9rem;
+      }
+
+      .footer-bottom p {
+        margin: 0;
+      }
+
+      /* Enhanced footer link styles */
+      .footer-link {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        display: block;
+        margin: 0.3rem 0;
+      }
+
+      .footer-link:hover {
+        color: #00bfff;
+      }
+
+      /* Footer animation effects */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .footer-logo img {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      /* Responsive footer adjustments */
+      @media (max-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .subscribe-form {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .subscribe-input {
+          min-width: 250px;
+          width: 100%;
+        }
+
+        .footer {
+          padding: 2rem 1rem 1rem;
+        }
+      }
+
+      /* Accessibility improvements */
+      @media (prefers-reduced-motion: reduce) {
+        .footer-logo img {
+          animation: none;
+        }
+
+        .subscribe-btn,
+        .social-icon {
+          transition: none;
+        }
+      }
+
+      /* New Added Sections */
+      .newsletter-section {
+        background: rgba(13, 13, 13, 0.8);
+        border: 1px solid #3040d3;
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin: 4rem auto;
+        text-align: center;
+        max-width: 800px;
+      }
+
+      .newsletter-section h2 {
+        color: #00bfff;
+        font-family: Michroma;
+        margin-bottom: 1rem;
+      }
+
+      .newsletter-section p {
+        color: #ccc;
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+      }
+
+      .newsletter-form {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .newsletter-input {
+        flex: 1;
+        min-width: 250px;
+        padding: 0.8rem 1.2rem;
+        border: 2px solid #333;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #e0e0e0;
+        font-size: 1rem;
+      }
+
+      .newsletter-btn {
+        padding: 0.8rem 1.8rem;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #3040d3, #00bfff);
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .newsletter-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(48, 64, 211, 0.4);
+      }
+
+      .testimonials-section {
+        padding: 4rem 0;
+        text-align: center;
+      }
+
+      .testimonials-section h2 {
+        color: #3040d3;
+        font-family: Michroma;
+        font-size: 30px;
+        margin-bottom: 3rem;
+      }
+
+      .testimonials-container {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .testimonial-card {
+        background: rgba(13, 13, 13, 0.8);
+        border: 1px solid #3040d3;
+        border-radius: 8px;
+        padding: 1.5rem;
+        width: 300px;
+        text-align: left;
+      }
+
+      .testimonial-card p {
+        font-style: italic;
+        color: #ccc;
+        margin-bottom: 1rem;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #3040d3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      .author-name {
+        color: #00bfff;
+      }
+
+      .author-role {
+        color: #ccc;
+        font-size: 0.9rem;
+      }
+
+      .stats-section {
+        background: rgba(13, 13, 13, 0.8);
+        padding: 3rem 0;
+        margin: 4rem 0;
+      }
+
+      .stats-container {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .stat-item {
+        text-align: center;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #00bfff;
+        font-family: Michroma;
+      }
+
+      .stat-label {
+        color: #ccc;
+        font-size: 1.1rem;
+      }
+
+      .game-showcase {
+        padding: 4rem 0;
+        text-align: center;
+      }
+
+      .game-showcase h2 {
+        color: #3040d3;
+        font-family: Michroma;
+        font-size: 30px;
+        margin-bottom: 3rem;
+      }
+
+      .showcase-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .showcase-item {
+        position: relative;
+        border: 1px solid #3040d3;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 250px;
+      }
+
+      .showcase-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .showcase-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(13, 13, 13, 0.8);
+        padding: 1rem;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .showcase-item:hover .showcase-overlay {
+        transform: translateY(0);
+      }
+
+      .showcase-title {
+        color: #00bfff;
+        margin-bottom: 0.5rem;
+      }
+
+      .showcase-desc {
+        color: #ccc;
+        font-size: 0.9rem;
+      }
+
+      /* Modern CTA Section */
+      .cta-section {
+        background: linear-gradient(
+            135deg,
+            rgba(13, 13, 13, 0.9),
+            rgba(26, 26, 46, 0.9)
+          ),
+          url("/asstes/src/Hero Image.png");
+        background-size: cover;
+        background-position: center;
+        padding: 6rem 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        margin: 4rem 0;
+      }
+
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at center,
+          rgba(48, 64, 211, 0.2) 0%,
+          transparent 70%
+        );
+        z-index: 1;
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .cta-section h2 {
+        color: #00bfff;
+        font-family: Michroma;
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+      }
+
+      .cta-section p {
+        color: #ccc;
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .cta-btn {
+        padding: 1rem 2rem;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .cta-primary {
+        background: linear-gradient(135deg, #00bfff, #3040d3);
+        color: white;
+        box-shadow: 0 5px 15px rgba(48, 64, 211, 0.4);
+      }
+
+      .cta-secondary {
+        background: transparent;
+        color: #00bfff;
+        border: 2px solid #00bfff;
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(48, 64, 211, 0.6);
+      }
+
+      .cta-primary:hover {
+        background: linear-gradient(135deg, #3040d3, #00bfff);
+      }
+
+      .cta-secondary:hover {
+        background: rgba(0, 191, 255, 0.1);
+      }
+
+      /* Animated background elements */
+      .floating-element {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(48, 64, 211, 0.1);
+        z-index: 0;
+      }
+
+      .floating-1 {
+        width: 150px;
+        height: 150px;
+        top: 10%;
+        left: 5%;
+        animation: float 15s infinite ease-in-out;
+      }
+
+      .floating-2 {
+        width: 100px;
+        height: 100px;
+        bottom: 15%;
+        right: 10%;
+        animation: float 18s infinite ease-in-out reverse;
+      }
+
+      .floating-3 {
+        width: 80px;
+        height: 80px;
+        top: 40%;
+        right: 25%;
+        animation: float 12s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        25% {
+          transform: translate(-20px, -30px) rotate(5deg);
+        }
+        50% {
+          transform: translate(15px, 20px) rotate(-5deg);
+        }
+        75% {
+          transform: translate(25px, -15px) rotate(3deg);
+        }
+      }
+
+      /* Enhanced FAQ Section */
+      .faq-section {
+        padding: 4rem 0;
+        background: rgba(13, 13, 13, 0.5);
+      }
+
+      .faq-section h2 {
+        color: #3040d3;
+        font-family: Michroma;
+        font-size: 30px;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .faq-item {
+        margin-bottom: 1.2rem;
+        border-radius: 8px;
+        overflow: hidden;
+        background: rgba(26, 26, 46, 0.6);
+        border: 1px solid #3040d3;
+        transition: all 0.3s ease;
+      }
+
+      .faq-question {
+        padding: 1.2rem 1.5rem;
+        background: rgba(48, 64, 211, 0.1);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 500;
+        transition: background 0.3s ease;
+      }
+
+      .faq-question:hover {
+        background: rgba(48, 64, 211, 0.2);
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        color: #ccc;
+      }
+
+      .faq-item.active .faq-answer {
+        padding: 1.5rem;
+        max-height: 500px;
+      }
+
+      .faq-item.active .faq-question {
+        background: rgba(48, 64, 211, 0.2);
+      }
+
+      .faq-icon {
+        transition: transform 0.3s ease;
+      }
+
+      .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+      }
+
+      /* Modern Contact Section */
+      .contact-section {
+        padding: 4rem 0;
+        text-align: center;
+        background: rgba(13, 13, 13, 0.5);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .contact-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 10% 20%,
+            rgba(48, 64, 211, 0.05) 0%,
+            transparent 20%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(0, 191, 255, 0.05) 0%,
+            transparent 20%
+          );
+        z-index: -1;
+      }
+
+      .contact-section h2 {
+        color: #3040d3;
+        font-family: Michroma;
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .contact-section h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: #00bfff;
+        border-radius: 2px;
+      }
+
+      .contact-section p {
+        color: #ccc;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        font-size: 1.1rem;
+      }
+
+      .contact-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .contact-btn {
+        padding: 1rem 2rem;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+      }
+
+      .contact-primary {
+        background: linear-gradient(135deg, #00bfff, #3040d3);
+        color: white;
+        box-shadow: 0 5px 15px rgba(48, 64, 211, 0.4);
+      }
+
+      .contact-secondary {
+        background: transparent;
+        color: #00bfff;
+        border: 2px solid #00bfff;
+      }
+
+      .contact-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(48, 64, 211, 0.6);
+      }
+
+      .contact-primary:hover {
+        background: linear-gradient(135deg, #3040d3, #00bfff);
+      }
+
+      .contact-secondary:hover {
+        background: rgba(0, 191, 255, 0.1);
+      }
+
+      .contact-icon {
+        font-size: 1.3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header w_100">
+      <nav
+        class="d_flex justify-content_S_A"
+        style="background-color: transparent; box-shadow: none"
+      >
+        <div class="listDIV d_flex">
+          <ul class="list d_flex gap2 list-type">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#contact" class="nav-link">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="logoDIV">
+          <ul class="logoUL list-type">
+            <li>
+              <div class="logo-container" style="">
+                <img
+                  style=""
+                  src="/asstes/src/logo.png"
+                  alt="StillNess Community Logo"
+                />
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="BTN">
+          <button class="B-G_BTN">
+            <a href="#buy" class="BTN-a">Buy Game</a>
+          </button>
+        </div>
+      </nav>
+      <div class="VectorLine w_100"></div>
+    </header>
+
+    <main>
+      <section
+        id="home"
+        class="Main-section w_100 h-auto d_flex pos-rel"
+        style="
+          flex-direction: row-reverse;
+          gap: 20rem;
+          border: 2px solid #00bfff;
+          border-left: hidden;
+          border-right: hidden;
+          border-top: hidden;
+        "
+      >
+        <div class="loremDIV w_60 m-l m-t">
+          <h1
+            class="l-height3"
+            style="font-size: 3.5rem; font-family: Michroma"
+          >
+            Unleash your survival <br />
+            instincts in a futuristic <br />apocalypse.
+          </h1>
+          <p class="main-description">
+            Engage in heart-pounding combat across <br />
+            ruined cityscapes and war-torn landscapes.
+          </p>
+          <div class="button-group">
+            <button class="B-G_BTN">
+              <a href="#buy" class="BTN-a">Buy Game</a>
+            </button>
+            <button class="LearnMore">
+              <a href="#about" class="learn-more-link">Learn More</a>
+            </button>
+          </div>
+        </div>
+        <div class="imagePlace" style="margin-left: 6rem">
+          <img
+            src="/asstes/src/Hero Image.png"
+            alt="Game hero character in futuristic environment"
+            height="550"
+            id="tilt-image"
+            style="
+              filter: drop-shadow(12px 14px 16px #3040d3);
+              margin-bottom: 3rem;
+            "
+          />
+        </div>
+      </section>
+
+      <section class="body-section w-100">
+        <h2 style="font-size: 2.5rem">
+          Harness the Power Of Innovation In A Game Of Survival
+        </h2>
+        <p>
+          Discover unique mechanics and enhancements that take your <br />
+          gaming experience to new heights.
+        </p>
+      </section>
+
+      <section
+        class="main-section m-t2 pos-rel imagePlace"
+        style="text-align: center"
+      >
+        <img
+          class="pos-ab"
+          src="/asstes/src/Main Image.png"
+          alt="Game environment showcase"
+          height="444"
+          width="342"
+          id="tilt-image2"
+          style="
+            filter: drop-shadow(12px 14px 16px #3040d3);
+            top: 25%;
+            left: 50%;
+            transform: translate(-50, -50);
+            z-index: -1;
+          "
+        />
+        <div class="card-container">
+          <div class="pos-ab card-wrapper" style="top: -6rem; left: 10rem">
+            <div class="cardDIV pos-rel">
+              <div
+                class="Logo-textDIV d_flex justify-content_C align-items-C flex-dir"
+              >
+                <img src="/asstes/src/Icon.png" alt="Survival icon" />
+                <h3>Intense Survival Gameplay</h3>
+              </div>
+              <div class="textDIV">
+                <p>
+                  Test your skills and instincts as <br />you navigate through
+                  hostile <br />environments, scavenge for <br />resources, and
+                  make crucial <br />choices to survive in a world on <br />the
+                  brink of collapse.
+                </p>
+              </div>
+              <div class="borderDIV line1"></div>
+              <div class="borderDIV line2"></div>
+            </div>
+          </div>
+
+          <div class="pos-ab card-wrapper" style="top: 12rem; right: 10rem">
+            <div class="cardDIV pos-rel">
+              <div
+                class="Logo-textDIV d_flex justify-content_C align-items-C flex-dir"
+              >
+                <img src="/asstes/src/Icon.png" alt="Combat icon" />
+                <h3>Dynamic Combat System</h3>
+              </div>
+              <div class="textDIV">
+                <p>
+                  Experience fluid combat mechanics <br />with adaptive AI
+                  enemies. <br />Master different weapons and <br />tactics to
+                  survive.
+                </p>
+              </div>
+              <div class="borderDIV line1"></div>
+              <div class="borderDIV line2"></div>
+            </div>
+          </div>
+
+          <div class="pos-ab card-wrapper" style="bottom: 1rem; left: 5rem">
+            <div class="cardDIV pos-rel">
+              <div
+                class="Logo-textDIV d_flex justify-content_C align-items-C flex-dir"
+              >
+                <img src="/asstes/src/Icon.png" alt="Multiplayer icon" />
+                <h3>Cooperative Multiplayer</h3>
+              </div>
+              <div class="textDIV">
+                <p>
+                  Team up with friends to face <br />challenges together. Build
+                  <br />bases, share resources, and <br />survive as a
+                  community.
+                </p>
+              </div>
+              <div class="borderDIV line1"></div>
+              <div class="borderDIV line2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="body-section body-section2 w-100">
+        <h2 class="" style="font-size: 2.5rem">From Outcasts To Legends</h2>
+        <p>
+          Witness the rise of unlikely heroes who defy the odds and
+          <br />challenge fate.
+        </p>
+      </section>
+
+      <hr style="border: 1px solid #00bfff; margin-top: 3rem; opacity: 0.3" />
+
+      <section class="w_60 m-t2" style="margin: 0 auto; margin-top: 3rem">
+        <ul class="collapsible popout">
+          <li>
+            <div class="collapsible-header">
+              <i class="material-icons">filter_drama</i>Game Features
+            </div>
+            <div class="collapsible-body">
+              <p>
+                Explore dynamic environments with day/night cycles and weather
+                systems that affect gameplay. Experience procedural world
+                generation for unique adventures.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="collapsible-header">
+              <i class="material-icons">place</i>System Requirements
+            </div>
+            <div class="collapsible-body">
+              <p>
+                Minimum: Intel i5-4460, 8GB RAM, GTX 1050. Recommended: Intel
+                i7-8700K, 16GB RAM, RTX 2070.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="collapsible-header">
+              <i class="material-icons">whatshot</i>Multiplayer Options
+            </div>
+            <div class="collapsible-body">
+              <p>
+                Play solo or join up to 8 players in cooperative survival mode.
+                Includes competitive PVP arenas and team-based challenges.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="collapsible-header">
+              <i class="material-icons">whatshot</i>Multiplayer Options
+            </div>
+            <div class="collapsible-body">
+              <p>
+                Play solo or join up to 8 players in cooperative survival mode.
+                Includes competitive PVP arenas and team-based challenges.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="collapsible-header">
+              <i class="material-icons">whatshot</i>Multiplayer Options
+            </div>
+            <div class="collapsible-body">
+              <p>
+                Play solo or join up to 8 players in cooperative survival mode.
+                Includes competitive PVP arenas and team-based challenges.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="collapsible-header">
+              <i class="material-icons">whatshot</i>Multiplayer Options
+            </div>
+            <div class="collapsible-body">
+              <p>
+                Play solo or join up to 8 players in cooperative survival mode.
+                Includes competitive PVP arenas and team-based challenges.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Modern CTA Section -->
+      <section class="cta-section">
+        <div class="floating-element floating-1"></div>
+        <div class="floating-element floating-2"></div>
+        <div class="floating-element floating-3"></div>
+
+        <div class="cta-content">
+          <h2>Ready to Enter the Apocalypse?</h2>
+          <p>
+            Join thousands of players in the ultimate survival experience.
+            Pre-order now and get exclusive in-game rewards!
+          </p>
+
+          <div class="cta-buttons">
+            <button class="cta-btn cta-primary">
+              <i class="material-icons">shopping_cart</i> Pre-Order Now
+            </button>
+            <button class="cta-btn cta-secondary">
+              <i class="material-icons">play_arrow</i> Watch Trailer
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>When will the game be released?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                The game is scheduled for release in Q2 2026. Pre-orders will
+                unlock exclusive content and early access to beta testing.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What platforms will the game be available on?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                StillNess will be available on PC (Steam, Epic Games Store),
+                PlayStation 5, and Xbox Series X/S. VR support is planned for a
+                future update.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Does the game support cross-platform play?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes, we're implementing cross-platform play between all
+                supported platforms, allowing you to play with friends
+                regardless of their chosen platform.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Will there be a single-player campaign?</span>
+              <span class="faq-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Absolutely! The game features a deep single-player story mode
+                with branching narratives, as well as the cooperative
+                multiplayer experience.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modern Contact Section -->
+      <section class="contact-section">
+        <h2>Still Have Questions?</h2>
+        <p>
+          Our support team is ready to help you with any inquiries about the
+          game, account issues, or technical problems.
+        </p>
+
+        <div class="contact-buttons">
+          <a href="tel:+18008543680" class="contact-btn contact-primary">
+            <i class="material-icons contact-icon">phone</i> Call Support
+          </a>
+          <a
+            href="mailto:support@stillness.com"
+            class="contact-btn contact-secondary"
+          >
+            <i class="material-icons contact-icon">email</i> Email Us
+          </a>
+          <a href="#" class="contact-btn contact-secondary">
+            <i class="material-icons contact-icon">chat</i> Live Chat
+          </a>
+        </div>
+      </section>
+
+      <!-- New Added Sections -->
+
+      <!-- Newsletter Section -->
+      <section class="newsletter-section">
+        <h2>Join Our Community</h2>
+        <p>
+          Subscribe to our newsletter for the latest updates, news, and
+          exclusive offers.
+        </p>
+        <form class="newsletter-form">
+          <input
+            type="email"
+            class="newsletter-input"
+            placeholder="Enter your email address"
+          />
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="stats-container">
+          <div class="stat-item">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Active Players</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Player Satisfaction</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support Available</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Game Updates</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="testimonials-section">
+        <h2>What Players Say</h2>
+        <div class="testimonials-container">
+          <div class="testimonial-card">
+            <p>
+              "This game completely changed my perspective on survival games.
+              The atmosphere is incredible!"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">JD</div>
+              <div>
+                <div class="author-name">John D.</div>
+                <div class="author-role">Community Member</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p>
+              "The cooperative gameplay is unmatched. I've made lifelong friends
+              through this game."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">SR</div>
+              <div>
+                <div class="author-name">Sarah R.</div>
+                <div class="author-role">Top Player</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p>
+              "The combat system is fluid and engaging. Every battle feels
+              meaningful and challenging."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">MK</div>
+              <div>
+                <div class="author-name">Mike K.</div>
+                <div class="author-role">Beta Tester</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Showcase Section -->
+      <section class="game-showcase">
+        <h2>Game Features Showcase</h2>
+        <div class="showcase-container">
+          <div class="showcase-item">
+            <img src="/asstes/src/Hero Image.png" alt="Game environment" />
+            <div class="showcase-overlay">
+              <div class="showcase-title">Dynamic Environments</div>
+              <div class="showcase-desc">
+                Experience ever-changing landscapes with day/night cycles and
+                weather systems.
+              </div>
+            </div>
+          </div>
+          <div class="showcase-item">
+            <img src="/asstes/src/Hero Image.png" alt="Combat scene" />
+            <div class="showcase-overlay">
+              <div class="showcase-title">Intense Combat</div>
+              <div class="showcase-desc">
+                Master fluid combat mechanics with adaptive AI enemies and
+                diverse weapons.
+              </div>
+            </div>
+          </div>
+          <div class="showcase-item">
+            <img src="/asstes/src/Hero Image.png" alt="Multiplayer scene" />
+            <div class="showcase-overlay">
+              <div class="showcase-title">Cooperative Play</div>
+              <div class="showcase-desc">
+                Team up with friends to build bases, share resources, and
+                survive together.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- <footer class="footer">
+  </footer> -->
+    <br /><br /><br /><br /><br />
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="/asstes/src/logo.png" alt="StillNess Logo" />
+            <p>tillNess</p>
+          </div>
+          <div class="footer-description">
+            <p>
+              Experience the game that will change <br />
+              your the way you play.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <div class="footer-subscribe">
+            <p>
+              Subscribe to stay tuned for latest updates. <br />Let's do it!
+            </p>
+            <div class="subscribe-form">
+              <form action="">
+                <input
+                  type="email"
+                  class="subscribe-input"
+                  placeholder="enter your email Address"
+                />
+                <button class="subscribe-btn" type="submit">Subscribe</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <div class="footer-social">
+            <p>follow Us</p>
+            <div class="social-icons">
+              <div class="social-icon">
+                <img src="/asstes/src/icons8-telegram-50.png" alt="Telegram" />
+              </div>
+              <div class="social-icon">
+                <img src="/asstes/src/icons8-telegram-50.png" alt="Twitter" />
+              </div>
+              <div class="social-icon">
+                <img src="/asstes/src/icons8-telegram-50.png" alt="Discord" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <div class="footer-contact">
+            <p>contact us</p>
+            <p>+1 800 854-36-80</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 StillNess Community. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="/asstes/script/script.js"></script>
+    <script>
+      // Initialize Materialize components
+      document.addEventListener("DOMContentLoaded", function () {
+        var collapsibles = document.querySelectorAll(".collapsible");
+        M.Collapsible.init(collapsibles);
+
+        // FAQ section functionality
+        const faqItems = document.querySelectorAll(".faq-item");
+        faqItems.forEach((item) => {
+          const question = item.querySelector(".faq-question");
+          question.addEventListener("click", () => {
+            const isActive = item.classList.contains("active");
+
+            // Close all items
+            faqItems.forEach((i) => i.classList.remove("active"));
+
+            // Toggle current item if it wasn't active
+            if (!isActive) {
+              item.classList.add("active");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
